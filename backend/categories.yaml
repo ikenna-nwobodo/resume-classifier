@@ -1,0 +1,41 @@
+# IMPORTANT: Ensure order aligns with your model's class indices during training.
+# Replace with your taxonomy when retraining the model.
+categories:
+  - Advocate
+  - Arts
+  - Automation Testing
+  - Blockchain
+  - Business Analyst
+  - Civil Engineer
+  - Data Science
+  - Database
+  - DevOps Engineer
+  - DotNet Developer
+  - ETL Developer
+  - Electrical Engineering
+  - HR
+  - Hadoop
+  - Health and fitness
+  - Java Developer
+  - Mechanical Engineer
+  - Network Security Engineer
+  - Operations Manager
+  - PMO
+  - Python Developer
+  - SAP Developer
+  - Sales
+  - Testing
+  - Web Designing
+  # - Software Engineer
+  # - Data Scientist
+  # - Data Analyst
+  # - DevOps Engineer
+  # - QA Engineer
+  # - Product Manager
+  # - UI/UX Designer
+  # - Backend Engineer
+  # - Frontend Engineer
+  # - Full Stack Engineer
+  # - Marketing Specialist
+  # - Sales Representative
+  # - Operations Manager
