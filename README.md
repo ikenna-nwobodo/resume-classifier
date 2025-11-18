@@ -1,15 +1,15 @@
 # Resume Classifier
 
-A simple end-to-end application that classifies PDF résumés into predefined categories. It consists of:
+A simple end-to-end application that classifies PDF resumes into predefined categories. It consists of:
 
 - Frontend: React + TypeScript (Vite) single-page app for uploading a `.pdf`.
 - Backend: Flask API that extracts text from the first page of the PDF, cleans it, vectorizes it, and uses a trained scikit-learn model to predict the category.
 
-The project is intended as a lightweight prototype for HR/workforce teams to triage incoming résumés by role/discipline.
+The project is intended as a lightweight prototype for HR/workforce teams to triage incoming resumes by role/discipline.
 
 ## Features
 
-- Upload a `.pdf` résumé and receive an immediate predicted category
+- Upload a `.pdf` resume and receive an immediate predicted category
 - Basic text cleaning and preprocessing
 - Pre-trained model artifacts loaded at runtime (`dt_model.pkl`, `vectorizer.pkl`, `categories.pkl`)
 
@@ -39,19 +39,10 @@ index.html, vite.config.ts, package.json
 
 ## Business Use Cases and Value
 
-- Candidate triage: Auto‑route résumés to the right recruiter or hiring team by role/discipline.
+- Candidate triage: Auto‑route resumes to the right recruiter or hiring team by role/discipline.
 - Volume handling: Quickly group large applicant pools before deeper review.
 - SLA improvements: Faster acknowledgment and prioritization for in‑demand roles.
 - Analytics: Aggregate category counts to spot talent pipeline trends.
-
-## Limitations (Important)
-
-- Only first page is extracted: Mult‑page résumés may lose signal.
-- PDF variability: Poorly formatted or image‑based PDFs may yield weak or no text.
-- Simple model: A Decision Tree + bag‑of‑words/TF‑IDF baseline; not a state‑of‑the‑art NLP model.
-- Narrow categories: Predictions are constrained to labels contained in `categories.pkl`.
-- No PII redaction: Emails/URLs are stripped in text, but files are stored in `uploads/` temporarily.
-- Security: No auth/rate limiting/virus scanning. Do not expose publicly without hardening.
 
 ## Getting Started
 
@@ -132,24 +123,11 @@ Response (4xx):
 { "error": "Invalid file type" }
 ```
 
-## Retraining (Optional)
-
-If you have a labeled dataset of résumés:
-
-1. Train a text classifier (e.g., TF‑IDF + Logistic Regression or Linear SVM).
-2. Persist artifacts with `joblib.dump`: `vectorizer.pkl`, `model.pkl` (named `dt_model.pkl` here), and `categories.pkl` (list of labels by class index).
-3. Replace the files in `backend/` with your new artifacts (keep the same filenames or update `api.py`).
-
 ## Roadmap / Improvements
 
-- Extract text from all pages; add OCR for scanned PDFs
 - Replace baseline model with modern embeddings or LLM‑based classifier
 - Confidence scores and top‑k labels
 - Category management (CRUD) and admin UI
 - Auth, rate limiting, audit logs, and secure storage (no local `uploads/`)
 - Batch ingestion and external ATS integrations
-
-## License
-
-Proprietary or internal use by default. Add your preferred license here if you intend to open‑source.
 
